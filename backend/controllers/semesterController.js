@@ -1,7 +1,7 @@
-import Semester from "../models/semesterModel.js";
+const Semester = require("../models/semesterModel");
 
 // Create Semester
-export const createSemester = async (req, res) => {
+const createSemester = async (req, res) => {
   try {
     const { name, semesterNumber, course, academicYear, description } =
       req.body;
@@ -31,7 +31,7 @@ export const createSemester = async (req, res) => {
 };
 
 // Get All Semesters
-export const getAllSemesters = async (req, res) => {
+const getAllSemesters = async (req, res) => {
   try {
     const semesters = await Semester.find()
       .populate("course", "name code")
@@ -51,7 +51,7 @@ export const getAllSemesters = async (req, res) => {
 };
 
 // Get Semester By ID
-export const getSemesterById = async (req, res) => {
+const getSemesterById = async (req, res) => {
   try {
     const semester = await Semester.findById(req.params.id).populate(
       "course",
@@ -65,10 +65,7 @@ export const getSemesterById = async (req, res) => {
       });
     }
 
-    res.status(200).json({
-      success: true,
-      semester,
-    });
+    res.status(200).json({ success: true, semester });
   } catch (error) {
     res.status(500).json({
       success: false,
@@ -78,7 +75,7 @@ export const getSemesterById = async (req, res) => {
 };
 
 // Update Semester
-export const updateSemester = async (req, res) => {
+const updateSemester = async (req, res) => {
   try {
     const semester = await Semester.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
@@ -109,7 +106,7 @@ export const updateSemester = async (req, res) => {
 };
 
 // Delete Semester
-export const deleteSemester = async (req, res) => {
+const deleteSemester = async (req, res) => {
   try {
     const semester = await Semester.findByIdAndDelete(req.params.id);
 
@@ -130,4 +127,12 @@ export const deleteSemester = async (req, res) => {
       message: error.message,
     });
   }
+};
+
+module.exports = {
+  createSemester,
+  getAllSemesters,
+  getSemesterById,
+  updateSemester,
+  deleteSemester,
 };

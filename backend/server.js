@@ -1,8 +1,7 @@
-import semesterRoutes from "./routes/semesterRoutes.js";
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
-
+const semesterRoutes = require("./routes/semesterRoutes");
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const { protect } = require("./middleware/authMiddleware");

@@ -1,28 +1,19 @@
-import express from "express";
+const express = require("express");
 
-import {
+const {
   createSemester,
   getAllSemesters,
   getSemesterById,
   updateSemester,
   deleteSemester,
-} from "../controllers/semesterController.js";
+} = require("../controllers/semesterController");
 
 const router = express.Router();
 
-// Create Semester
 router.post("/", createSemester);
-
-// Get All Semesters
 router.get("/", getAllSemesters);
-
-// Get Semester By ID
 router.get("/:id", getSemesterById);
-
-// Update Semester
 router.put("/:id", updateSemester);
-
-// Delete Semester
 router.delete("/:id", deleteSemester);
 
-export default router;
+module.exports = router;
