@@ -8,11 +8,12 @@ const { protect } = require("./middleware/authMiddleware");
 const app = express();
 const departmentRoutes = require("./routes/departmentRoutes");
 const courseRoutes = require("./routes/courseRoutes");
-
+const subjectRoutes = require("./routes/subjectRoutes");
 app.use(cors());
 app.use(express.json());
 app.use("/api/courses", courseRoutes);
 app.use("/api/semesters", semesterRoutes);
+app.use("/api/subjects", subjectRoutes);
 // Authentication Routes
 app.use("/api/auth", authRoutes);
 
