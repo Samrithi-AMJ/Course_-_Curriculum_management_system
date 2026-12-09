@@ -1,3 +1,4 @@
+import semesterRoutes from "./routes/semesterRoutes.js";
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
@@ -12,6 +13,7 @@ const courseRoutes = require("./routes/courseRoutes");
 app.use(cors());
 app.use(express.json());
 app.use("/api/courses", courseRoutes);
+app.use("/api/semesters", semesterRoutes);
 // Authentication Routes
 app.use("/api/auth", authRoutes);
 
