@@ -1,0 +1,260 @@
+/* HERO SECTION */
+.hero {
+  min-height: 590px;
+  padding: 90px 8%;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 65px;
+  background: linear-gradient(120deg, #f8f9ff 0%, #f0efff 100%);
+}
+
+.hero-label,
+.section-heading > span {
+  color: #5145e5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.hero-content h1 {
+  max-width: 620px;
+  margin-top: 22px;
+  color: #17223c;
+  font-size: clamp(36px, 4.2vw, 57px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+}
+
+.hero-content h1 span {
+  color: #5145e5;
+}
+
+.hero-content > p {
+  max-width: 490px;
+  margin-top: 22px;
+  color: #77839a;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 32px;
+}
+
+.primary-btn,
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 21px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.primary-btn {
+  color: white;
+  background: #5145e5;
+}
+
+.primary-btn:hover {
+  background: #4034c7;
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  color: #34405a;
+  background: white;
+  border: 1px solid #e5e7f0;
+}
+
+.secondary-btn:hover {
+  border-color: #5145e5;
+}
+
+/* DASHBOARD PREVIEW */
+.hero-preview {
+  padding: 27px;
+  background: white;
+  border: 1px solid #e7e9f2;
+  border-radius: 17px;
+  box-shadow: 0 25px 65px rgba(47, 54, 100, 0.1);
+}
+
+.preview-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.preview-heading > div > span {
+  color: #929bb0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.preview-heading h3 {
+  margin-top: 8px;
+  color: #202c46;
+  font-size: 18px;
+}
+
+.demo-badge {
+  padding: 6px 11px;
+  color: #5145e5;
+  background: #efeeff;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.preview-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  margin-top: 28px;
+}
+
+.preview-stat {
+  padding: 19px;
+  background: #f8f9fc;
+  border: 1px solid #edf0f5;
+  border-radius: 11px;
+}
+
+.preview-stat span {
+  color: #8490a5;
+  font-size: 11px;
+}
+
+.preview-stat h2 {
+  margin-top: 9px;
+  color: #202c46;
+  font-size: 27px;
+}
+
+.preview-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 23px;
+  padding-top: 18px;
+  border-top: 1px solid #edf0f5;
+  font-size: 11px;
+}
+
+.preview-bottom span {
+  color: #8993a5;
+}
+
+.preview-bottom strong {
+  color: #5145e5;
+}
+
+/* FEATURES SECTION */
+.features-section {
+  padding: 95px 8%;
+  background: #ffffff;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+  margin-top: 15px;
+  color: #17223c;
+  font-size: clamp(25px, 3vw, 36px);
+  letter-spacing: -1px;
+}
+
+.section-heading p {
+  margin-top: 13px;
+  color: #8490a5;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 19px;
+}
+
+/* ABOUT SECTION */
+.about-section {
+  padding: 75px 8%;
+  text-align: center;
+  background: #f6f7ff;
+}
+
+.about-section h2 {
+  color: #17223c;
+  font-size: clamp(25px, 3vw, 34px);
+}
+
+.about-section p {
+  margin-top: 15px;
+  color: #8490a5;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1000px) {
+  .hero {
+    gap: 35px;
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .features-section {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 65px 5%;
+  }
+
+  .hero-content h1 {
+    letter-spacing: -1px;
+  }
+
+  .hero-preview {
+    max-width: 520px;
+    width: 100%;
+  }
+
+  .features-section {
+    padding: 65px 5%;
+  }
+}
+
+@media (max-width: 480px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+
+  .preview-stat {
+    padding: 14px;
+  }
+}

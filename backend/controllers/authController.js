@@ -32,7 +32,7 @@ const registerUser = async (req, res) => {
       role,
       department,
     });
-    console.log("Registration password received:", password);
+
     res.status(201).json({
       success: true,
       message: "User registered successfully",

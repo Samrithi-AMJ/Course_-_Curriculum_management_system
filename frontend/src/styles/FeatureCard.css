@@ -1,0 +1,61 @@
+.feature-card {
+  padding: 26px 23px;
+  min-height: 225px;
+  background: #ffffff;
+  border: 1px solid #e9edf4;
+  border-radius: 13px;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  border-color: #c8c3ff;
+  box-shadow: 0 15px 35px rgba(47, 54, 100, 0.08);
+}
+
+.feature-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.feature-card-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  color: #5145e5;
+  background: #efeeff;
+  border-radius: 11px;
+}
+
+.feature-number {
+  color: #c0c7d5;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.feature-card h3 {
+  margin-top: 25px;
+  color: #1b2740;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.feature-card p {
+  margin-top: 11px;
+  color: #7d899e;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.feature-card-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  color: #5145e5;
+  font-size: 11px;
+  font-weight: 700;
+}
