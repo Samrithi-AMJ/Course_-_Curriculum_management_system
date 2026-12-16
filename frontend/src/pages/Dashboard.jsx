@@ -6,8 +6,9 @@ import {
   CalendarDays,
   BookMarked,
   LogOut,
+  LayoutDashboard,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import API from "../services/api";
 import "../styles/Dashboard.css";
 
@@ -54,6 +55,14 @@ function Dashboard() {
     navigate("/login");
   };
 
+  const navigation = [
+    { name: "Overview", path: "/dashboard", icon: LayoutDashboard, end: true },
+    { name: "Departments", path: "/departments", icon: Building2 },
+    { name: "Courses", path: "/courses", icon: BookOpen },
+    { name: "Semesters", path: "/semesters", icon: CalendarDays },
+    { name: "Subjects", path: "/subjects", icon: BookMarked },
+  ];
+
   const cards = [
     { title: "Departments", count: stats.departments, icon: Building2 },
     { title: "Courses", count: stats.courses, icon: BookOpen },
@@ -70,13 +79,21 @@ function Dashboard() {
         </div>
 
         <nav className="dashboard-nav">
-          <a href="/dashboard" className="active">
-            Overview
-          </a>
-          <a href="/dashboard">Departments</a>
-          <a href="/dashboard">Courses</a>
-          <a href="/dashboard">Semesters</a>
-          <a href="/dashboard">Subjects</a>
+          {navigation.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <NavLink
+                key={item.name}
+                to={item.path}
+                end={item.end}
+                className={({ isActive }) => (isActive ? "active" : "")}
+              >
+                <Icon size={18} />
+                {item.name}
+              </NavLink>
+            );
+          })}
         </nav>
 
         <button className="logout-btn" onClick={handleLogout}>
@@ -89,7 +106,7 @@ function Dashboard() {
         <header className="dashboard-header">
           <div>
             <span>ACADEMIC MANAGEMENT</span>
-            <h1>Dashboard Overview</h1>
+            <h1>CourseHub Workspace</h1>
           </div>
 
           <div className="dashboard-user">
@@ -103,30 +120,36 @@ function Dashboard() {
           </div>
         </header>
 
-        <section className="dashboard-welcome">
-          <div>
-            <span>WELCOME BACK</span>
-            <h2>Hello, {user.name || "User"}!</h2>
-            <p>Here's an overview of your academic structure.</p>
-          </div>
-          <GraduationCap size={75} />
-        </section>
+        <Outlet context={{ stats }} />
 
-        <section className="dashboard-stats">
-          {cards.map((card) => {
-            const Icon = card.icon;
+        {window.location.pathname === "/dashboard" && (
+          <>
+            <section className="dashboard-welcome">
+              <div>
+                <span>WELCOME BACK</span>
+                <h2>Hello, {user.name || "User"}!</h2>
+                <p>Here's an overview of your academic structure.</p>
+              </div>
+              <GraduationCap size={75} />
+            </section>
 
-            return (
-              <article className="stat-card" key={card.title}>
-                <div className="stat-icon">
-                  <Icon size={23} />
-                </div>
-                <span>{card.title}</span>
-                <h2>{card.count.toString().padStart(2, "0")}</h2>
-              </article>
-            );
-          })}
-        </section>
+            <section className="dashboard-stats">
+              {cards.map((card) => {
+                const Icon = card.icon;
+
+                return (
+                  <article className="stat-card" key={card.title}>
+                    <div className="stat-icon">
+                      <Icon size={23} />
+                    </div>
+                    <span>{card.title}</span>
+                    <h2>{card.count.toString().padStart(2, "0")}</h2>
+                  </article>
+                );
+              })}
+            </section>
+          </>
+        )}
       </main>
     </div>
   );

@@ -1,33 +1,115 @@
-import { useEffect, useState } from "react";
-import { Plus, Search, Pencil, Trash2, Building2 } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import {
+  AlertCircle,
+  Building2,
+  LoaderCircle,
+  Pencil,
+  Plus,
+  Search,
+  Trash2,
+} from "lucide-react";
 import API from "../services/api";
+import DepartmentConfirmModal from "../components/DepartmentConfirmModal";
+import DepartmentFormModal from "../components/DepartmentFormModal";
 import "../styles/Departments.css";
 
 function Departments() {
   const [departments, setDepartments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [listError, setListError] = useState("");
+  const [notice, setNotice] = useState(null);
+  const [editingDepartment, setEditingDepartment] = useState(null);
+  const [confirmingDepartment, setConfirmingDepartment] = useState(null);
+  const [deleteError, setDeleteError] = useState("");
+  const [deleting, setDeleting] = useState(false);
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
+  const canManageDepartments = user.role === "admin";
 
-  const fetchDepartments = async () => {
+  const loadDepartments = useCallback(async () => {
+    setLoading(true);
+    setListError("");
+
     try {
       const response = await API.get("/departments");
-      setDepartments(response.data.departments || []);
+      setDepartments(
+        Array.isArray(response.data.departments) ? response.data.departments : [],
+      );
+      return true;
     } catch (error) {
       console.error("Failed to fetch departments:", error);
+      setListError(
+        error.response?.data?.message ||
+          "Unable to load departments. Please try again.",
+      );
+      return false;
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    fetchDepartments();
-  }, []);
+    loadDepartments();
+  }, [loadDepartments]);
 
   const filteredDepartments = departments.filter((department) =>
     `${department.name} ${department.code}`
       .toLowerCase()
       .includes(search.toLowerCase()),
   );
+
+  const handleSaveDepartment = async (values) => {
+    try {
+      const response = editingDepartment
+        ? await API.put(`/departments/${editingDepartment._id}`, values)
+        : await API.post("/departments", values);
+
+      setEditingDepartment(null);
+      setNotice({
+        type: "success",
+        message:
+          response.data.message ||
+          `Department ${editingDepartment ? "updated" : "created"} successfully.`,
+      });
+      await loadDepartments();
+      return { success: true };
+    } catch (error) {
+      console.error("Failed to save department:", error);
+      return {
+        success: false,
+        message:
+          error.response?.data?.message ||
+          "Unable to save the department. Please try again.",
+      };
+    }
+  };
+
+  const handleDeleteDepartment = async () => {
+    if (!confirmingDepartment) return;
+
+    setDeleting(true);
+    setDeleteError("");
+
+    try {
+      const response = await API.delete(
+        `/departments/${confirmingDepartment._id}`,
+      );
+      setConfirmingDepartment(null);
+      setNotice({
+        type: "success",
+        message: response.data.message || "Department deleted successfully.",
+      });
+      await loadDepartments();
+    } catch (error) {
+      console.error("Failed to delete department:", error);
+      setDeleteError(
+        error.response?.data?.message ||
+          "Unable to delete the department. Please try again.",
+      );
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   return (
     <div className="departments-page">
@@ -38,11 +120,29 @@ function Departments() {
           <p>Manage and organize your academic departments.</p>
         </div>
 
-        <button className="add-department-btn">
-          <Plus size={18} />
-          Add Department
-        </button>
+        {canManageDepartments && (
+          <button
+            className="add-department-btn"
+            onClick={() => setEditingDepartment(false)}
+          >
+            <Plus size={18} />
+            Add Department
+          </button>
+        )}
       </div>
+
+      {notice && (
+        <div className={`department-notice ${notice.type}`} role="status">
+          <span>{notice.message}</span>
+          <button
+            type="button"
+            aria-label="Dismiss message"
+            onClick={() => setNotice(null)}
+          >
+            ×
+          </button>
+        </div>
+      )}
 
       <div className="department-summary">
         <div className="department-summary-icon">
@@ -70,7 +170,18 @@ function Departments() {
         </div>
 
         {loading ? (
-          <p className="department-message">Loading departments...</p>
+          <div className="department-state" role="status">
+            <LoaderCircle className="department-spinner" size={22} />
+            <span>Loading departments...</span>
+          </div>
+        ) : listError ? (
+          <div className="department-state department-state-error" role="alert">
+            <AlertCircle size={22} />
+            <span>{listError}</span>
+            <button type="button" onClick={loadDepartments}>
+              Try again
+            </button>
+          </div>
         ) : (
           <div className="department-table-wrapper">
             <table className="department-table">
@@ -103,12 +214,29 @@ function Departments() {
                     </td>
                     <td>
                       <div className="department-actions">
-                        <button aria-label="Edit department">
-                          <Pencil size={16} />
-                        </button>
-                        <button aria-label="Delete department">
-                          <Trash2 size={16} />
-                        </button>
+                        {canManageDepartments && (
+                          <>
+                            <button
+                              type="button"
+                              aria-label={`Edit ${department.name}`}
+                              title="Edit department"
+                              onClick={() => setEditingDepartment(department)}
+                            >
+                              <Pencil size={16} />
+                            </button>
+                            <button
+                              type="button"
+                              aria-label={`Delete ${department.name}`}
+                              title="Delete department"
+                              onClick={() => {
+                                setDeleteError("");
+                                setConfirmingDepartment(department);
+                              }}
+                            >
+                              <Trash2 size={16} />
+                            </button>
+                          </>
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -116,8 +244,32 @@ function Departments() {
 
                 {filteredDepartments.length === 0 && (
                   <tr>
-                    <td colSpan="5" className="department-message">
-                      No departments found.
+                    <td colSpan="5" className="department-empty-cell">
+                      <div className="department-empty-state">
+                        <div className="department-empty-icon">
+                          <Building2 size={24} />
+                        </div>
+                        <strong>
+                          {departments.length === 0
+                            ? "No departments yet"
+                            : "No matching departments"}
+                        </strong>
+                        <span>
+                          {departments.length === 0
+                            ? "Create your first department to get started."
+                            : "Try another search term."}
+                        </span>
+                        {departments.length === 0 && canManageDepartments && (
+                          <button
+                            type="button"
+                            className="department-empty-action"
+                            onClick={() => setEditingDepartment(false)}
+                          >
+                            <Plus size={16} />
+                            Add Department
+                          </button>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 )}
@@ -126,6 +278,26 @@ function Departments() {
           </div>
         )}
       </div>
+
+      {editingDepartment !== null && canManageDepartments && (
+        <DepartmentFormModal
+          department={editingDepartment || null}
+          onClose={() => setEditingDepartment(null)}
+          onSave={handleSaveDepartment}
+        />
+      )}
+
+      {confirmingDepartment && (
+        <DepartmentConfirmModal
+          department={confirmingDepartment}
+          error={deleteError}
+          loading={deleting}
+          onCancel={() => {
+            if (!deleting) setConfirmingDepartment(null);
+          }}
+          onConfirm={handleDeleteDepartment}
+        />
+      )}
     </div>
   );
 }
