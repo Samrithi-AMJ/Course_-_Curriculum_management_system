@@ -1,7 +1,7 @@
 import { GraduationCap, ArrowRight, Menu, X } from "lucide-react";
 import { useState } from "react";
 import "../styles/Navbar.css";
-
+import { Link } from "react-router-dom";
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -28,9 +28,9 @@ function Navbar() {
         </a>
       </nav>
 
-      <a href="#features" className="navbar-button">
+      <Link to="/login" className="navbar-button">
         Get Started <ArrowRight size={16} />
-      </a>
+      </Link>
 
       <button
         className="navbar-toggle"

@@ -3,6 +3,7 @@ import Footer from "../components/Footer";
 import FeatureCard from "../components/FeatureCard";
 import "../styles/Home.css";
 
+import { Link } from "react-router-dom";
 import { Users, BookOpen, CalendarDays, BookMarked } from "lucide-react";
 
 function Home() {
@@ -53,9 +54,9 @@ function Home() {
             </p>
 
             <div className="hero-actions">
-              <a href="#features" className="primary-btn">
+              <Link to="/login" className="primary-btn">
                 Get Started →
-              </a>
+              </Link>
 
               <a href="#about" className="secondary-btn">
                 Learn More
@@ -77,14 +78,17 @@ function Home() {
                 <span>Departments</span>
                 <h2>01</h2>
               </div>
+
               <div className="preview-stat">
                 <span>Courses</span>
                 <h2>01</h2>
               </div>
+
               <div className="preview-stat">
                 <span>Semesters</span>
                 <h2>08</h2>
               </div>
+
               <div className="preview-stat">
                 <span>Subjects</span>
                 <h2>08</h2>
