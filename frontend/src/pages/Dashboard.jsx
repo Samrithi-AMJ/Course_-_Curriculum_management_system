@@ -90,7 +90,7 @@ function Dashboard() {
                 className={({ isActive }) => (isActive ? "active" : "")}
               >
                 <Icon size={18} />
-                {item.name}
+                <span>{item.name}</span>
               </NavLink>
             );
           })}

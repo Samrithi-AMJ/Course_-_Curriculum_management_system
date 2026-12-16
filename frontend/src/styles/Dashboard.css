@@ -31,7 +31,13 @@
 }
 
 .dashboard-nav a {
-  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0 15px;
   color: #b7bfd0;
   border-radius: 8px;
   font-size: 13px;
@@ -39,10 +45,24 @@
   transition: 0.2s;
 }
 
+.dashboard-nav a > svg {
+  flex: 0 0 18px;
+}
+
+.dashboard-nav a > span {
+  flex: 1;
+  min-width: 0;
+}
+
 .dashboard-nav a:hover,
 .dashboard-nav a.active {
   color: white;
   background: #5145e5;
+}
+
+.dashboard-nav a:focus-visible {
+  outline: 2px solid #c7d2fe;
+  outline-offset: 2px;
 }
 
 .logout-btn {
@@ -221,14 +241,18 @@
     padding: 0 0 35px;
   }
 
-  .dashboard-brand span,
-  .dashboard-nav a:not(.active) {
+  .dashboard-brand span {
     display: none;
   }
 
   .dashboard-nav a {
-    font-size: 0;
-    text-align: center;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+  }
+
+  .dashboard-nav a > span {
+    display: none;
   }
 
   .logout-btn {

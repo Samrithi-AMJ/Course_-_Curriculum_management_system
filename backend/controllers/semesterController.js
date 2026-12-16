@@ -3,8 +3,14 @@ const Semester = require("../models/semesterModel");
 // Create Semester
 const createSemester = async (req, res) => {
   try {
-    const { name, semesterNumber, course, academicYear, description } =
-      req.body;
+    const {
+      name,
+      semesterNumber,
+      course,
+      academicYear,
+      description,
+      isActive,
+    } = req.body;
 
     const semester = await Semester.create({
       name,
@@ -12,6 +18,7 @@ const createSemester = async (req, res) => {
       course,
       academicYear,
       description,
+      isActive,
     });
 
     res.status(201).json({
