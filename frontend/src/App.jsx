@@ -4,6 +4,7 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Departments from "./pages/Departments";
+import Courses from "./pages/Courses";
 
 function ProtectedRoute({ children }) {
   const token = localStorage.getItem("token");
@@ -26,6 +27,7 @@ function App() {
         >
           <Route path="/dashboard" element={null} />
           <Route path="/departments" element={<Departments />} />
+          <Route path="/courses" element={<Courses />} />
         </Route>
       </Routes>
     </BrowserRouter>
