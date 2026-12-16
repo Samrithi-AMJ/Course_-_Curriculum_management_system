@@ -87,7 +87,6 @@ function DepartmentFormModal({ department, onClose, onSave }) {
             placeholder="e.g. Computer Science"
             value={name}
             onChange={(event) => setName(event.target.value)}
-            maxLength={100}
             autoFocus
             required
             disabled={saving}
@@ -101,7 +100,6 @@ function DepartmentFormModal({ department, onClose, onSave }) {
             placeholder="e.g. CSE"
             value={code}
             onChange={(event) => setCode(event.target.value.toUpperCase())}
-            maxLength={20}
             required
             disabled={saving}
           />
@@ -116,7 +114,6 @@ function DepartmentFormModal({ department, onClose, onSave }) {
             value={description}
             onChange={(event) => setDescription(event.target.value)}
             rows={4}
-            maxLength={500}
             disabled={saving}
           />
 

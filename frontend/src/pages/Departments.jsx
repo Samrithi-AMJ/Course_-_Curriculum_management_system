@@ -13,6 +13,18 @@ import DepartmentConfirmModal from "../components/DepartmentConfirmModal";
 import DepartmentFormModal from "../components/DepartmentFormModal";
 import "../styles/Departments.css";
 
+async function requestDepartments() {
+  const response = await API.get("/departments");
+  if (!Array.isArray(response.data.departments)) {
+    throw new Error("The departments response was not in the expected format.");
+  }
+  return response.data.departments;
+}
+
+function getErrorMessage(error, fallback) {
+  return error.response?.data?.message || error.message || fallback;
+}
+
 function Departments() {
   const [departments, setDepartments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -31,17 +43,11 @@ function Departments() {
     setListError("");
 
     try {
-      const response = await API.get("/departments");
-      setDepartments(
-        Array.isArray(response.data.departments) ? response.data.departments : [],
-      );
+      setDepartments(await requestDepartments());
       return true;
     } catch (error) {
       console.error("Failed to fetch departments:", error);
-      setListError(
-        error.response?.data?.message ||
-          "Unable to load departments. Please try again.",
-      );
+      setListError(getErrorMessage(error, "Unable to load departments. Please try again."));
       return false;
     } finally {
       setLoading(false);
@@ -49,8 +55,28 @@ function Departments() {
   }, []);
 
   useEffect(() => {
-    loadDepartments();
-  }, [loadDepartments]);
+    let ignore = false;
+
+    requestDepartments()
+      .then((items) => {
+        if (!ignore) setDepartments(items);
+      })
+      .catch((error) => {
+        if (!ignore) {
+          console.error("Failed to fetch departments:", error);
+          setListError(
+            getErrorMessage(error, "Unable to load departments. Please try again."),
+          );
+        }
+      })
+      .finally(() => {
+        if (!ignore) setLoading(false);
+      });
+
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   const filteredDepartments = departments.filter((department) =>
     `${department.name} ${department.code}`
@@ -77,9 +103,7 @@ function Departments() {
       console.error("Failed to save department:", error);
       return {
         success: false,
-        message:
-          error.response?.data?.message ||
-          "Unable to save the department. Please try again.",
+        message: getErrorMessage(error, "Unable to save the department. Please try again."),
       };
     }
   };
@@ -102,10 +126,7 @@ function Departments() {
       await loadDepartments();
     } catch (error) {
       console.error("Failed to delete department:", error);
-      setDeleteError(
-        error.response?.data?.message ||
-          "Unable to delete the department. Please try again.",
-      );
+      setDeleteError(getErrorMessage(error, "Unable to delete the department. Please try again."));
     } finally {
       setDeleting(false);
     }
